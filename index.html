@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dwika Budi Wicaksana — Full-Stack Web & Cloud Serverless Developer</title>
+    <link rel="icon" type="image/png" href="img/logo1.png?v=2">
+    <link rel="shortcut icon" type="image/png" href="img/logo1.png?v=2">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        royal: {
+                            950: '#081226',
+                            900: '#0F294A',
+                            800: '#163A6B',
+                            700: '#1E3A8A',
+                            600: '#2563EB',
+                        },
+                        gold: {
+                            300: '#FCD34D',
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-800 dark:bg-royal-950 dark:text-slate-100 font-sans antialiased selection:bg-gold-500/30 selection:text-royal-900 dark:selection:text-gold-300 transition-colors duration-300">
+
+    <!-- Subtle Royal Blue & Gold Ambient Glow (Parallax Layer) -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div id="glowBlue" class="absolute -top-40 right-0 w-[30rem] h-[30rem] rounded-full bg-royal-700/10 dark:bg-royal-700/20 blur-3xl will-change-transform"></div>
+        <div id="glowGold" class="absolute top-1/3 -left-40 w-[26rem] h-[26rem] rounded-full bg-gold-500/10 dark:bg-gold-500/10 blur-3xl will-change-transform"></div>
+    </div>
+
+    <!-- 1. STICKY TOP NAVBAR -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/90 dark:bg-royal-950/90 border-b border-slate-200/80 dark:border-royal-800/80 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Monogram -->
+            <a href="#" class="flex items-center gap-2.5 font-mono font-extrabold text-xl tracking-tight text-royal-900 dark:text-white group">
+                <span class="w-9 h-9 rounded-xl bg-royal-900 dark:bg-royal-800 border-2 border-gold-500 flex items-center justify-center text-gold-400 text-xs shadow-sm group-hover:scale-105 transition-transform">
+                    Wk
+                </span>
+                <span>Wikawkwk<span class="text-gold-500">.</span></span>
+            </a>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-royal-900 dark:hover:text-gold-400 transition-colors" data-i18n="nav_about">Tentang</a>
+                <a href="#projects" class="hover:text-royal-900 dark:hover:text-gold-400 transition-colors" data-i18n="nav_projects">Proyek</a>
+                <a href="#skills" class="hover:text-royal-900 dark:hover:text-gold-400 transition-colors" data-i18n="nav_skills">Keahlian</a>
+                <a href="#contact" class="hover:text-royal-900 dark:hover:text-gold-400 transition-colors" data-i18n="nav_contact">Kontak</a>
+            </nav>
+
+            <!-- Controls: ID/EN Switcher & Light/Dark Mode Toggle -->
+            <div class="flex items-center gap-2.5">
+                <button id="langToggle" aria-label="Switch Language" class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-royal-800 bg-slate-50 dark:bg-royal-900 text-royal-900 dark:text-slate-200 hover:border-gold-500 transition-all flex items-center gap-1.5">
+                    <i data-lucide="globe" class="w-3.5 h-3.5 text-gold-600 dark:text-gold-400"></i>
+                    <span id="langLabel">ID</span>
+                </button>
+
+                <button id="themeToggle" aria-label="Toggle Theme" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-royal-800 bg-slate-50 dark:bg-royal-900 text-royal-900 dark:text-gold-400 hover:border-gold-500 flex items-center justify-center transition-all">
+                    <i id="themeIconMoon" data-lucide="moon" class="w-4 h-4 hidden"></i>
+                    <i id="themeIconSun" data-lucide="sun" class="w-4 h-4"></i>
+                </button>
+
+                <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-royal-800 bg-slate-50 dark:bg-royal-900 text-royal-900 dark:text-slate-200 flex items-center justify-center">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-royal-800 bg-white dark:bg-royal-950 px-4 py-3 space-y-1.5">
+            <a href="#about" class="mobile-link block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-royal-900" data-i18n="nav_about">Tentang</a>
+            <a href="#projects" class="mobile-link block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-royal-900" data-i18n="nav_projects">Proyek</a>
+            <a href="#skills" class="mobile-link block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-royal-900" data-i18n="nav_skills">Keahlian</a>
+            <a href="#contact" class="mobile-link block px-3 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-royal-900" data-i18n="nav_contact">Kontak</a>
+        </div>
+    </header>
+    <!-- FLOATING LEFT SOCIAL DOCK (Muncul pada Tentang, Proyek, & Keahlian) -->
+    <aside id="floatingSocialDock" aria-label="Social Media Links" class="fixed left-4 xl:left-7 top-1/2 -translate-y-1/2 z-30 hidden lg:flex flex-col items-center gap-3.5 opacity-0 -translate-x-4 pointer-events-none transition-all duration-500 ease-out">
+        <!-- Garis Vertikal Atas -->
+        <div class="w-px h-14 bg-gradient-to-b from-transparent via-slate-300 dark:via-gold-500/50 to-slate-400 dark:to-gold-500"></div>
+
+        <!-- 1. Email -->
+        <a href="mailto:dwikabudi21@gmail.com" aria-label="Email" class="group relative flex items-center">
+            <span class="w-11 h-11 rounded-full bg-white/90 dark:bg-royal-900/90 backdrop-blur-md border border-slate-300 dark:border-royal-700 text-slate-600 dark:text-slate-300 shadow-md flex items-center justify-center transition-all duration-300 ease-out group-hover:scale-[1.15] group-hover:border-gold-500 group-hover:bg-royal-900 dark:group-hover:bg-gold-500 group-hover:text-gold-400 dark:group-hover:text-royal-950 group-hover:shadow-lg group-hover:shadow-gold-500/25 group-active:scale-95">
+                <svg class="w-4 h-4 fill-none stroke-current" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <span class="pointer-events-none absolute left-full ml-3.5 px-3.5 py-1.5 rounded-full bg-royal-900 dark:bg-gold-500 text-white dark:text-royal-950 border border-gold-500/60 text-xs font-mono font-bold whitespace-nowrap shadow-xl opacity-0 -translate-x-2 scale-90 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-hover:scale-105 group-active:scale-95">
+                Email
+            </span>
+        </a>
+
+        <!-- 2. GitHub -->
+        <a href="https://github.com/WkwkOfficial" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="group relative flex items-center">
+            <span class="w-11 h-11 rounded-full bg-white/90 dark:bg-royal-900/90 backdrop-blur-md border border-slate-300 dark:border-royal-700 text-slate-600 dark:text-slate-300 shadow-md flex items-center justify-center transition-all duration-300 ease-out group-hover:scale-[1.15] group-hover:border-gold-500 group-hover:bg-royal-900 dark:group-hover:bg-gold-500 group-hover:text-gold-400 dark:group-hover:text-royal-950 group-hover:shadow-lg group-hover:shadow-gold-500/25 group-active:scale-95">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </span>
+            <span class="pointer-events-none absolute left-full ml-3.5 px-3.5 py-1.5 rounded-full bg-royal-900 dark:bg-gold-500 text-white dark:text-royal-950 border border-gold-500/60 text-xs font-mono font-bold whitespace-nowrap shadow-xl opacity-0 -translate-x-2 scale-90 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-hover:scale-105 group-active:scale-95">
+                GitHub
+            </span>
+        </a>
+
+        <!-- 3. LinkedIn -->
+        <a href="https://www.linkedin.com/in/dwika-budi-wicaksana-b3734938b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="group relative flex items-center">
+            <span class="w-11 h-11 rounded-full bg-white/90 dark:bg-royal-900/90 backdrop-blur-md border border-slate-300 dark:border-royal-700 text-slate-600 dark:text-slate-300 shadow-md flex items-center justify-center transition-all duration-300 ease-out group-hover:scale-[1.15] group-hover:border-gold-500 group-hover:bg-royal-900 dark:group-hover:bg-gold-500 group-hover:text-gold-400 dark:group-hover:text-royal-950 group-hover:shadow-lg group-hover:shadow-gold-500/25 group-active:scale-95">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </span>
+            <span class="pointer-events-none absolute left-full ml-3.5 px-3.5 py-1.5 rounded-full bg-royal-900 dark:bg-gold-500 text-white dark:text-royal-950 border border-gold-500/60 text-xs font-mono font-bold whitespace-nowrap shadow-xl opacity-0 -translate-x-2 scale-90 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-hover:scale-105 group-active:scale-95">
+                LinkedIn
+            </span>
+        </a>
+
+        <!-- 4. Instagram -->
+        <a href="https://www.instagram.com/wikawkwk?gwpx=NDI2ZXphNXNpZGVz" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="group relative flex items-center">
+            <span class="w-11 h-11 rounded-full bg-white/90 dark:bg-royal-900/90 backdrop-blur-md border border-slate-300 dark:border-royal-700 text-slate-600 dark:text-slate-300 shadow-md flex items-center justify-center transition-all duration-300 ease-out group-hover:scale-[1.15] group-hover:border-gold-500 group-hover:bg-royal-900 dark:group-hover:bg-gold-500 group-hover:text-gold-400 dark:group-hover:text-royal-950 group-hover:shadow-lg group-hover:shadow-gold-500/25 group-active:scale-95">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+            </span>
+            <span class="pointer-events-none absolute left-full ml-3.5 px-3.5 py-1.5 rounded-full bg-royal-900 dark:bg-gold-500 text-white dark:text-royal-950 border border-gold-500/60 text-xs font-mono font-bold whitespace-nowrap shadow-xl opacity-0 -translate-x-2 scale-90 transition-all duration-300 ease-out group-hover:opacity-100 group-hover:translate-x-0 group-hover:scale-105 group-active:scale-95">
+                Instagram
+            </span>
+        </a>
+
+        <!-- Garis Vertikal Bawah -->
+        <div class="w-px h-14 bg-gradient-to-t from-transparent via-slate-300 dark:via-gold-500/50 to-slate-400 dark:to-gold-500"></div>
+    </aside>
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-20 xl:px-12 overflow-x-clip">
+        
+        <!-- 2. HERO SECTION: HORIZONTAL SIDE-BY-SIDE LAYOUT -->
+        <section class="py-10 sm:py-14 md:min-h-[calc(100vh-4rem)] md:flex md:items-center">
+            <div class="w-full flex flex-col md:flex-row items-center justify-between gap-10">
+                
+                <!-- LEFT COLUMN (~58% width): Text Profile, CTAs & Social Links -->
+                <div id="heroText" class="w-full md:w-[58%] space-y-5 will-change-transform">
+                    <!-- Status Pill Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50/80 dark:bg-royal-900/90 text-royal-900 dark:text-gold-300 border border-gold-500/70 shadow-sm">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-500 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-gold-500"></span>
+                        </span>
+                        <span data-i18n="hero_status">Open for Software / Full-Stack / Backend Internship</span>
+                    </div>
+
+                    <!-- Greeting, Name & Role -->
+                    <div class="space-y-1.5">
+                        <p class="text-sm sm:text-base font-mono font-semibold text-gold-600 dark:text-gold-400" data-i18n="hero_greeting">
+                            Halo, saya
+                        </p>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-royal-900 dark:text-white leading-[1.15]">
+                            Dwika Budi Wicaksana
+                        </h1>
+                        <h2 class="text-lg sm:text-xl lg:text-2xl font-bold text-royal-700 dark:text-gold-400">
+                            Full-Stack Web Developer & FTI Web Student Staff
+                        </h2>
+                    </div>
+
+                    <!-- Concise Bio -->
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="hero_bio">
+                        Mahasiswa S1 Informatika semester 5 di <strong class="text-royal-900 dark:text-white font-semibold">Universitas Teknologi Digital Indonesia (UTDI)</strong> yang saat ini bertugas sebagai <strong class="text-royal-900 dark:text-white font-semibold">Student Staff Pengelolaan Web Dekan FTI</strong>. Berfokus membangun sistem web menggunakan <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-royal-900 text-royal-900 dark:text-gold-300 font-mono text-xs sm:text-sm">PHP, Laravel, MySQL/SQLite, Docker, Nginx</code> serta berpengalaman memimpin operasional turnamen skala daerah sebagai <strong class="text-royal-900 dark:text-white font-semibold">Ketua Panitia POMDA BAPOMI DIY 2026</strong>.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#projects" class="px-5 py-3 rounded-xl bg-royal-900 hover:bg-royal-800 dark:bg-gold-500 dark:hover:bg-gold-400 text-white dark:text-royal-950 font-semibold text-sm shadow-md shadow-royal-900/15 dark:shadow-gold-500/20 transition-all flex items-center gap-2">
+                            <span data-i18n="cta_projects">Lihat Proyek</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4 text-gold-400 dark:text-royal-950"></i>
+                        </a>
+                        <a href="#contact" class="px-5 py-3 rounded-xl bg-white dark:bg-royal-900 hover:bg-slate-50 dark:hover:bg-royal-800 text-royal-900 dark:text-white font-semibold text-sm border border-slate-300 dark:border-gold-500/40 transition-all flex items-center gap-2">
+                            <span data-i18n="cta_contact">Hubungi Saya</span>
+                            <i data-lucide="send" class="w-3.5 h-3.5 text-gold-600 dark:text-gold-400"></i>
+                        </a>
+                        <a href="https://drive.google.com/drive/folders/1S1Lmg7Fvlmc4T0M7KkHxTZN54BUxQXmx?usp=drive_link" target="_blank" rel="noopener noreferrer" class="px-3.5 py-3 rounded-xl text-slate-600 dark:text-slate-300 hover:text-royal-900 dark:hover:text-gold-400 font-semibold text-sm transition-colors flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-4 h-4 text-gold-600 dark:text-gold-400"></i>
+                            <span data-i18n="cta_cv">Download CV</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Social Links -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2 text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <a href="https://github.com/WkwkOfficial" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-royal-900 dark:hover:text-gold-400 transition-colors">
+                            <i data-lucide="github" class="w-4 h-4 text-royal-900 dark:text-white"></i>
+                            <span class="font-mono text-xs sm:text-sm">WkwkOfficial</span>
+                        </a>
+                        <span class="text-slate-300 dark:text-royal-800">|</span>
+                        <a href="https://www.linkedin.com/in/dwika-budi-wicaksana-b3734938b" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-royal-900 dark:hover:text-gold-400 transition-colors">
+                            <i data-lucide="linkedin" class="w-4 h-4 text-royal-700 dark:text-gold-400"></i>
+                            <span class="text-xs sm:text-sm">LinkedIn</span>
+                        </a>
+                        <span class="text-slate-300 dark:text-royal-800">|</span>
+                        <a href="#contact" class="flex items-center gap-2 hover:text-royal-900 dark:hover:text-gold-400 transition-colors">
+                            <i data-lucide="mail" class="w-4 h-4 text-gold-600 dark:text-gold-400"></i>
+                            <span class="text-xs sm:text-sm">Email</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN (~38% width): Static Royal Blue & Gold Framed Portrait Card -->
+                <div class="w-full md:w-[38%] flex justify-center md:justify-end">
+                    <div class="relative w-full max-w-[300px] sm:max-w-[330px]">
+                        <!-- Back Offset Layer 1: Royal Navy Blue Accent Frame -->
+                        <div id="photoFrameBlue" class="absolute -inset-2.5 translate-x-3 translate-y-3 rounded-3xl bg-royal-900 dark:bg-royal-800 border border-royal-700/60 -z-10 will-change-transform"></div>
+                        <!-- Back Offset Layer 2: Gold Accent Frame -->
+                        <div id="photoFrameGold" class="absolute -inset-1 -translate-x-2 -translate-y-2 rounded-3xl border-2 border-gold-500/80 -z-10 will-change-transform"></div>
+
+                        <!-- Main Portrait Card -->
+                        <div class="relative rounded-3xl bg-white dark:bg-royal-900 p-2.5 border-2 border-gold-500/50 dark:border-royal-800 shadow-2xl shadow-royal-900/20">
+                            <div class="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-gradient-to-br from-royal-900 via-royal-800 to-royal-950">
+                                
+                                <!-- Static Portrait Photo with Tasteful SVG Fallback via onerror -->
+                                <img 
+                                    src="img/poto1.JPG" 
+                                    alt="Dwika Budi Wicaksana" 
+                                    fetchpriority="high"
+                                    class="w-full h-full object-cover object-top"
+                                    onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22%3E%3Cdefs%3E%3ClinearGradient id=%22bg%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%230F294A%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23163A6B%22/%3E%3C/linearGradient%3E%3ClinearGradient id=%22gold%22 x1=%220%25%22 y1=%220%25%22 x2=%22100%25%22 y2=%22100%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FBBF24%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23D97706%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%22400%22 height=%22500%22 fill=%22url(%23bg)%22/%3E%3Ccircle cx=%22200%22 cy=%22195%22 r=%2295%22 fill=%22%23081226%22 stroke=%22url(%23gold)%22 stroke-width=%224%22/%3E%3Ccircle cx=%22200%22 cy=%22170%22 r=%2236%22 fill=%22%23FBBF24%22 opacity=%220.9%22/%3E%3Cpath d=%22M138 262 C138 222, 262 222, 262 262%22 fill=%22%23FBBF24%22 opacity=%220.9%22/%3E%3Ctext x=%22200%22 y=%22340%22 text-anchor=%22middle%22 fill=%22%23FFFFFF%22 font-family=%22monospace%22 font-weight=%22bold%22 font-size=%2224%22%3EDBW.%3C/text%3E%3C/svg%3E';"
+                                >
+
+                                <!-- Bottom Frame Status/Location Badge -->
+                                <div class="absolute bottom-3 inset-x-3">
+                                    <div class="px-3.5 py-2 rounded-xl bg-royal-950/85 backdrop-blur-md border border-gold-500/70 text-white text-xs font-mono font-semibold flex items-center justify-center gap-2 shadow-lg">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-gold-400 shrink-0"></i>
+                                        <span class="truncate" data-i18n="photo_badge">Yogyakarta • S1 Informatika UTDI</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. ABOUT & EXPERIENCE TIMELINE SECTION -->
+        <section id="about" class="scroll-mt-16 py-16 border-t border-slate-200/80 dark:border-royal-800/80">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- About Summary -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                        <span class="w-6 h-0.5 bg-gold-500"></span>
+                        <span data-i18n="about_kicker">Tentang & Rekam Jejak</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-royal-900 dark:text-white" data-i18n="about_title">
+                        Pengembangan Web Akademik, Cloud Backend, & Kepemimpinan Event
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="about_desc_1">
+                        Saat ini saya dipercaya sebagai <strong>Student Staff Pengelolaan Web di Unit Kerja Dekan Fakultas Teknologi Informasi (FTI) UTDI</strong> untuk merancang dan mengelola aplikasi web fakultas, termasuk pengembangan <strong>PORTAL-UTDI</strong> berbasis PHP, Laravel, MySQL/SQLite, dan Docker.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="about_desc_2">
+                        Sebelumnya selama dua semester berturut-turut di <strong>Unit Kemahasiswaan dan Alumni UTDI (Gaming Garage)</strong>, saya bertugas sebagai <strong>Atlet E-Sport Divisi Valorant</strong> sekaligus <strong>Manajemen E-Sport</strong> serta memimpin langsung berbagai turnamen sebagai <strong>Ketua Panitia POMDA BAPOMI DIY 2026</strong> dan <strong>LEVEL UP WEEKEND</strong>.
+                    </p>
+                </div>
+
+                <!-- Structured Experience Timeline Card -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-2xl p-6 bg-gradient-to-br from-royal-900 to-royal-800 text-white border border-gold-500/40 shadow-xl shadow-royal-900/10 space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-3">
+                            <span class="px-3 py-1 rounded-lg bg-gold-500/20 border border-gold-400/50 text-gold-300 font-mono text-xs font-semibold">
+                                Student Staff & Leadership Track
+                            </span>
+                            <span class="text-xs font-mono text-gold-300">UTDI Yogyakarta</span>
+                        </div>
+
+                        <!-- Item 1 -->
+                        <div class="relative pl-4 border-l-2 border-gold-400 space-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-sm sm:text-base font-bold text-white" data-i18n="exp1_title">
+                                    Student Staff Pengelolaan Web — Dekan FTI UTDI
+                                </h4>
+                                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-gold-500 text-royal-950 font-bold">Sep 2026 – Sekarang</span>
+                            </div>
+                            <p class="text-xs text-slate-200 leading-relaxed" data-i18n="exp1_desc">
+                                Mengelola dan mengembangkan aplikasi web Fakultas Teknologi Informasi (PORTAL-UTDI) menggunakan PHP, Laravel, JavaScript, MySQL/SQLite, dan Docker.
+                            </p>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="relative pl-4 border-l-2 border-gold-400/60 space-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-sm sm:text-base font-bold text-white" data-i18n="exp2_title">
+                                    Ketua Panitia — POMDA BAPOMI DIY 2026 & LEVEL UP WEEKEND
+                                </h4>
+                                <span class="text-[11px] font-mono text-gold-300">Mei & Nov 2026</span>
+                            </div>
+                            <p class="text-xs text-slate-200 leading-relaxed" data-i18n="exp2_desc">
+                                Memimpin penyelenggaraan Tournament E-Sport POMDA BAPOMI DIY (7–8 Nov 2026) dan LEVEL UP WEEKEND UTDI (23–24 Mei 2026), serta menjadi panitia Fun Tournament internal kampus (31 Jan 2026).
+                            </p>
+                        </div>
+
+                        <!-- Item 3 -->
+                        <div class="relative pl-4 border-l-2 border-gold-400/40 space-y-1">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h4 class="text-sm sm:text-base font-bold text-white" data-i18n="exp3_title">
+                                    Student Staff Manajemen E-Sport & Atlet Valorant — UTDI
+                                </h4>
+                                <span class="text-[11px] font-mono text-gold-300">Sep 2025 – Agu 2026</span>
+                            </div>
+                            <p class="text-xs text-slate-200 leading-relaxed" data-i18n="exp3_desc">
+                                Mengelola operasional & evaluasi 4 divisi (MLBB, Valorant, Tekken, PES) di Gaming Garage UTDI serta mencapai Top 8 di ELS x HP Campus Leader & IGEX Valorant Sleman City Hall.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. PROJECTS / CASE STUDIES SHOWCASE -->
+        <section id="projects" class="scroll-mt-16 py-16 border-t border-slate-200/80 dark:border-royal-800/80">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                        <span class="w-6 h-0.5 bg-gold-500"></span>
+                        <span data-i18n="proj_kicker">Portofolio & Studi Kasus</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-royal-900 dark:text-white" data-i18n="proj_title">
+                        Proyek Web, Cloud, & Manajemen Event
+                    </h3>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div id="projectFilters" class="flex flex-wrap gap-2">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-royal-900 text-white dark:bg-gold-500 dark:text-royal-950 transition-all" data-i18n="filter_all">
+                        Semua
+                    </button>
+                    <button data-filter="fullstack" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-royal-900 text-slate-700 dark:text-slate-300 hover:border-gold-500 border border-transparent transition-all">
+                        Full-Stack Web
+                    </button>
+                    <button data-filter="frontend" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-royal-900 text-slate-700 dark:text-slate-300 hover:border-gold-500 border border-transparent transition-all">
+                        Frontend & UI
+                    </button>
+                    <button data-filter="cloud" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-royal-900 text-slate-700 dark:text-slate-300 hover:border-gold-500 border border-transparent transition-all">
+                        Cloud & Ops
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Project 1: PORTAL-UTDI (FTI Web Student Staff Project) -->
+                <article data-category="fullstack" class="project-card group rounded-2xl bg-white dark:bg-royal-900/70 border border-slate-200 dark:border-royal-800 hover:border-gold-500 dark:hover:border-gold-500 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-royal-900/5 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="w-11 h-11 rounded-xl bg-royal-900 text-gold-400 flex items-center justify-center border border-gold-500/40">
+                                <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-50 dark:bg-royal-950 text-gold-600 dark:text-gold-400 border border-gold-500/30">
+                                Full-Stack Web • Dekan FTI
+                            </span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-extrabold text-royal-900 dark:text-white group-hover:text-royal-700 dark:group-hover:text-gold-400 transition-colors">
+                                PORTAL-UTDI — Sistem Portal Layanan FTI
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="p1_desc">
+                                Proyek pengelolaan web Dekan FTI UTDI berbasis Laravel 13, Blade, Tailwind CSS, dan SQLite/MySQL di dalam container Docker + Nginx. Dilengkapi soft-delete & restore, penjadwalan layanan (published_at / expired_at), manajemen kategori, serta unggah laporan PDF.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">PHP & Laravel</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">Blade & Tailwind</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">MySQL / SQLite</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">Docker & Nginx</span>
+                        </div>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-royal-800 flex items-center justify-between">
+                        <button onclick="openProjectModal('portal')" class="text-xs font-bold text-royal-900 dark:text-gold-400 hover:underline flex items-center gap-1.5">
+                            <span data-i18n="btn_case_study">Detail Studi Kasus</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <a href="https://github.com/WkwkOfficial" target="_blank" rel="noopener noreferrer" aria-label="GitHub Repository" class="text-slate-400 hover:text-royal-900 dark:hover:text-white transition-colors">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 2: WkwkOfficial Interactive Web Invitation -->
+                <article data-category="frontend" class="project-card group rounded-2xl bg-white dark:bg-royal-900/70 border border-slate-200 dark:border-royal-800 hover:border-gold-500 dark:hover:border-gold-500 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-royal-900/5 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="w-11 h-11 rounded-xl bg-royal-900 text-gold-400 flex items-center justify-center border border-gold-500/40">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-50 dark:bg-royal-950 text-gold-600 dark:text-gold-400 border border-gold-500/30">
+                                Frontend & UI • Live GitHub Pages
+                            </span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-extrabold text-royal-900 dark:text-white group-hover:text-royal-700 dark:group-hover:text-gold-400 transition-colors">
+                                Interactive Digital Event Invitation
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="p2_desc">
+                                Aplikasi web undangan digital interaktif yang di-deploy pada WkwkOfficial.github.io dengan hitung mundur waktu nyata (simplyCountdown.js), galeri foto responsif, pemutar audio latar otomatis, dan navigasi mobile yang optimal.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">HTML5</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">CSS3 Responsive</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">JavaScript</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">GitHub Pages</span>
+                        </div>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-royal-800 flex items-center justify-between">
+                        <button onclick="openProjectModal('invitation')" class="text-xs font-bold text-royal-900 dark:text-gold-400 hover:underline flex items-center gap-1.5">
+                            <span data-i18n="btn_case_study">Detail Studi Kasus</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <a href="https://wkwkofficial.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Live Site" class="text-xs font-mono text-slate-500 hover:text-royal-900 dark:hover:text-gold-400 flex items-center gap-1 transition-colors">
+                            <span>Live Demo</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 3B: Cloud Object Storage & Serverless Gallery API -->
+                <article data-category="cloud" class="project-card group rounded-2xl bg-white dark:bg-royal-900/70 border border-slate-200 dark:border-royal-800 hover:border-gold-500 dark:hover:border-gold-500 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-royal-900/5 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="w-11 h-11 rounded-xl bg-royal-900 text-gold-400 flex items-center justify-center border border-gold-500/40">
+                                <i data-lucide="database" class="w-5 h-5"></i>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-50 dark:bg-royal-950 text-gold-600 dark:text-gold-400 border border-gold-500/30">
+                                Cloud & Ops • Live Vercel
+                            </span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-extrabold text-royal-900 dark:text-white group-hover:text-royal-700 dark:group-hover:text-gold-400 transition-colors">
+                                Cloud Object Storage & Serverless Gallery API
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="p3b_desc">
+                                REST API serverless berbasis Node.js & Express.js di Vercel untuk unggah file gambar (multipart/form-data via multer) ke Supabase Storage bucket dan rendering galeri foto dinamis melalui public URL.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">Node.js & Express</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">Supabase Storage</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">PostgreSQL</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">Vercel Serverless</span>
+                        </div>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-royal-800 flex items-center justify-between">
+                        <button onclick="openProjectModal('storage')" class="text-xs font-bold text-royal-900 dark:text-gold-400 hover:underline flex items-center gap-1.5">
+                            <span data-i18n="btn_case_study">Detail Studi Kasus</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <a href="https://weddingfe-vert.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Live Demo" class="text-xs font-mono text-slate-500 hover:text-royal-900 dark:hover:text-gold-400 flex items-center gap-1 transition-colors">
+                            <span>Live Demo</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Project 4: POMDA BAPOMI DIY 2026 & Gaming Garage E-Sport Ops -->
+                <article data-category="cloud" class="project-card group rounded-2xl bg-white dark:bg-royal-900/70 border border-slate-200 dark:border-royal-800 hover:border-gold-500 dark:hover:border-gold-500 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl hover:shadow-royal-900/5 transition-all">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="w-11 h-11 rounded-xl bg-royal-900 text-gold-400 flex items-center justify-center border border-gold-500/40">
+                                <i data-lucide="trophy" class="w-5 h-5"></i>
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-50 dark:bg-royal-950 text-gold-600 dark:text-gold-400 border border-gold-500/30">
+                                Leadership & Event Ops
+                            </span>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-extrabold text-royal-900 dark:text-white group-hover:text-royal-700 dark:group-hover:text-gold-400 transition-colors">
+                                POMDA BAPOMI DIY 2026 & Gaming Garage Ops
+                            </h4>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="p4_desc">
+                                Ketua Panitia Tournament E-Sport POMDA BAPOMI DIY (7–8 Nov 2026) & LEVEL UP WEEKEND UTDI, serta pengelola operasional 4 divisi E-Sport dan Atlet Valorant UTDI (Top 8 ELS x HP & IGEX Sleman City Hall).
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5 pt-1">
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">Ketua Panitia</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">Manajemen E-Sport</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-slate-200">Data & Bracket Ops</span>
+                        </div>
+                    </div>
+                    <div class="pt-5 mt-5 border-t border-slate-100 dark:border-royal-800 flex items-center justify-between">
+                        <button onclick="openProjectModal('pomda')" class="text-xs font-bold text-royal-900 dark:text-gold-400 hover:underline flex items-center gap-1.5">
+                            <span data-i18n="btn_case_study">Detail Studi Kasus</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <span class="text-[11px] font-mono text-slate-400">UTDI & DIY • 2025–2026</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 5. CATEGORIZED TECH STACK & SKILLS SECTION -->
+        <section id="skills" class="scroll-mt-16 py-16 border-t border-slate-200/80 dark:border-royal-800/80">
+            <div class="space-y-8">
+                <div class="space-y-2">
+                    <div class="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-gold-600 dark:text-gold-400">
+                        <span class="w-6 h-0.5 bg-gold-500"></span>
+                        <span data-i18n="skills_kicker">Teknologi & Kompetensi</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-royal-900 dark:text-white" data-i18n="skills_title">
+                        Tech Stack & Keahlian
+                    </h3>
+                </div>
+
+                <!-- 3 Clean Categories -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Category 1: Backend & Web Development -->
+                    <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-royal-900/60 border border-slate-200 dark:border-royal-800 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-royal-900 text-gold-400 flex items-center justify-center border border-gold-500/40">
+                                <i data-lucide="code-2" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-royal-900 dark:text-white text-base" data-i18n="cat_backend">Web & Backend Development</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">PHP 8</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Laravel</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">HTML5 & CSS3</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">JavaScript</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Tailwind CSS</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Blade</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">REST API</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Node.js & Express</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2: Cloud, Container & Database -->
+                    <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-royal-900/60 border border-slate-200 dark:border-royal-800 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-royal-900 text-gold-400 flex items-center justify-center border border-gold-500/40">
+                                <i data-lucide="server" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-royal-900 dark:text-white text-base" data-i18n="cat_cloud">Cloud, Container & Database</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">MySQL</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">SQLite</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Docker</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Nginx</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">AWS Lambda</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Amazon DynamoDB</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Python boto3</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Supabase</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Vercel</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3: Leadership & Operations -->
+                    <div class="rounded-2xl p-6 bg-slate-50/80 dark:bg-royal-900/60 border border-slate-200 dark:border-royal-800 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-royal-900 text-gold-400 flex items-center justify-center border border-gold-500/40">
+                                <i data-lucide="users" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-bold text-royal-900 dark:text-white text-base" data-i18n="cat_ops">Leadership & Operations</h4>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Event & Tournament Lead</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">E-Sport Management</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Data Validation</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Git & GitHub</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white dark:bg-royal-950 border border-slate-200 dark:border-royal-800 text-xs font-mono font-semibold text-royal-900 dark:text-slate-200">Team Coordination</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. STREAMLINED CONTACT-ONLY BOTTOM SECTION -->
+        <section id="contact" class="scroll-mt-16 py-24 border-t border-slate-200/80 dark:border-royal-800/80">
+            <div class="rounded-3xl bg-gradient-to-br from-royal-900 via-royal-900 to-royal-800 border-2 border-gold-500/60 p-7 sm:p-10 text-white shadow-2xl shadow-royal-900/15">
+                
+                <!-- Header Copy -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 font-mono text-xs font-semibold">
+                            <i data-lucide="handshake" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="contact_badge">Kontak Langsung</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white" data-i18n="contact_title">
+                            Mari Terhubung untuk Peluang Magang & Kolaborasi
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-200 leading-relaxed" data-i18n="contact_desc">
+                            Silakan hubungi saya secara langsung melalui email, Instagram, atau kunjungi profil GitHub dan LinkedIn saya di bawah ini.
+                        </p>
+                    </div>
+
+                    <!-- Location Pill -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-royal-950/70 border border-gold-500/40 text-xs font-mono text-gold-300 shrink-0 self-start md:self-center">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-gold-400"></i>
+                        <span>Bantul, DIY</span>
+                    </div>
+                </div>
+
+                <!-- Direct Actionable Contact Cards -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    
+                    <!-- Card 1: Email with Hover, Mailto Click & One-Click Copy Button -->
+                     <a href="mailto:dwikabudi21@gmail.com" class="rounded-2xl bg-royal-950/60 hover:bg-royal-950/90 border border-white/15 hover:border-gold-400/70 p-5 flex flex-col justify-between gap-4 transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-royal-800 text-gold-400 border border-gold-500/50 flex items-center justify-center">
+                                <i data-lucide="mail" class="w-5 h-5"></i>
+                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="copyEmailBtn" class="px-3 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-royal-950 font-mono text-xs font-bold transition-colors flex items-center gap-1.5">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span data-i18n="btn_copy">Salin</span>
+                                </button>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-300 group-hover:text-gold-400 transition-colors"></i>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-mono text-gold-300 uppercase tracking-wider">Email</p>
+                            <p id="emailText" class="text-xs font-mono text-white truncate mt-1">dwikabudi21@gmail.com</p>
+                        </div>
+                    </a>
+
+                    <!-- Card 2: GitHub -->
+                    <a href="https://github.com/WkwkOfficial" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-royal-950/60 hover:bg-royal-950/90 border border-white/15 hover:border-gold-400/70 p-5 flex flex-col justify-between gap-4 transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-royal-800 text-gold-400 border border-gold-500/50 flex items-center justify-center">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                            </span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-300 group-hover:text-gold-400 transition-colors"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-mono text-gold-300 uppercase tracking-wider">GitHub</p>
+                            <p class="text-xs font-mono text-white truncate mt-1">github.com/WkwkOfficial</p>
+                        </div>
+                    </a>
+
+                    <!-- Card 3: LinkedIn -->
+                    <a href="https://www.linkedin.com/in/dwika-budi-wicaksana-b3734938b" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-royal-950/60 hover:bg-royal-950/90 border border-white/15 hover:border-gold-400/70 p-5 flex flex-col justify-between gap-4 transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-royal-800 text-gold-400 border border-gold-500/50 flex items-center justify-center">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                            </span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-300 group-hover:text-gold-400 transition-colors"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-mono text-gold-300 uppercase tracking-wider">LinkedIn</p>
+                            <p class="text-xs font-mono text-white truncate mt-1">Dwika Budi Wicaksana</p>
+                        </div>
+                    </a>
+
+                    <!-- Card 4: Instagram -->
+                    <a href="https://www.instagram.com/wikawkwk?gwpx=NDI2ZXphNXNpZGVz" target="_blank" rel="noopener noreferrer" class="rounded-2xl bg-royal-950/60 hover:bg-royal-950/90 border border-white/15 hover:border-gold-400/70 p-5 flex flex-col justify-between gap-4 transition-all group">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-royal-800 text-gold-400 border border-gold-500/50 flex items-center justify-center">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/></svg>
+                            </span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4 text-slate-300 group-hover:text-gold-400 transition-colors"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-mono text-gold-300 uppercase tracking-wider">Instagram</p>
+                            <p class="text-xs font-mono text-white truncate mt-1">@wikawkwk</p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. DEDICATED ROYAL NAVY BLUE & GOLD FOOTER -->
+    <footer class="bg-royal-900 dark:bg-[#060E1E] text-slate-300 border-t-4 border-gold-500 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+                <span class="font-mono font-extrabold text-lg text-white">Wikawkwk<span class="text-gold-400">.</span></span>
+                <span class="text-xs text-slate-300">© 2026 Dwika Budi Wicaksana. All rights reserved.</span>
+            </div>
+
+            <div class="flex items-center gap-5 text-xs font-semibold">
+                <a href="#about" class="hover:text-gold-400 transition-colors" data-i18n="nav_about">Tentang</a>
+                <a href="#projects" class="hover:text-gold-400 transition-colors" data-i18n="nav_projects">Proyek</a>
+                <a href="#skills" class="hover:text-gold-400 transition-colors" data-i18n="nav_skills">Keahlian</a>
+                <a href="#contact" class="hover:text-gold-400 transition-colors" data-i18n="nav_contact">Kontak</a>
+                <a href="#" aria-label="Back to top" class="w-8 h-8 rounded-lg bg-royal-800 hover:bg-gold-500 text-gold-400 hover:text-royal-950 border border-gold-500/40 flex items-center justify-center transition-all">
+                    <i data-lucide="arrow-up" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CASE STUDY DETAIL MODAL -->
+    <div id="projectModal" class="hidden fixed inset-0 z-50 bg-royal-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-royal-900 border-2 border-gold-500/60 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl space-y-5 relative">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span id="modalCategory" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-amber-50 dark:bg-royal-950 text-gold-600 dark:text-gold-400 border border-gold-500/40"></span>
+                    <h4 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-royal-900 dark:text-white mt-2"></h4>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-royal-800 text-slate-600 dark:text-slate-300 hover:text-royal-900 dark:hover:text-gold-400 flex items-center justify-center">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                    <h5 class="font-bold text-royal-900 dark:text-gold-400 text-xs uppercase tracking-wider mb-1">Latar Belakang & Masalah</h5>
+                    <p id="modalProblem"></p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-royal-900 dark:text-gold-400 text-xs uppercase tracking-wider mb-1">Arsitektur & Solusi Teknis</h5>
+                    <p id="modalSolution"></p>
+                </div>
+                <div>
+                    <h5 class="font-bold text-royal-900 dark:text-gold-400 text-xs uppercase tracking-wider mb-1.5">Tech Stack & Output</h5>
+                    <div id="modalStack" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="pt-4 border-t border-slate-200 dark:border-royal-800 flex items-center justify-end gap-3">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-slate-100 dark:bg-royal-800 text-slate-700 dark:text-slate-200 inline-flex items-center justify-center text-center">
+                    Tutup
+                </button>
+                <a id="modalRepoLink" href="https://github.com/WkwkOfficial" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full text-xs font-semibold bg-royal-900 dark:bg-gold-500 text-white dark:text-royal-950 inline-flex items-center justify-center text-center">
+                    <span id="modalRepoLabel">GitHub</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="px-4 py-3 rounded-xl bg-royal-950 text-white border border-gold-500 shadow-xl flex items-center gap-2.5 text-xs font-semibold">
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400"></i>
+            <span id="toastMessage">Berhasil disalin!</span>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        if (window.lucide) {
+            lucide.createIcons();
+        } else {
+            window.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+        }
+
+        // --- 1. THEME TOGGLE ---
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIconMoon = document.getElementById('themeIconMoon');
+        const themeIconSun = document.getElementById('themeIconSun');
+        const htmlEl = document.documentElement;
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            const isDark = htmlEl.classList.contains('dark');
+            if (isDark) {
+                themeIconMoon.classList.add('hidden');
+                themeIconSun.classList.remove('hidden');
+            } else {
+                themeIconSun.classList.add('hidden');
+                themeIconMoon.classList.remove('hidden');
+            }
+        });
+
+        // --- 2. MOBILE MENU TOGGLE ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- 3. BILINGUAL DICTIONARY (ID / EN) ---
+        let currentLang = 'id';
+        const translations = {
+            id: {
+                nav_about: 'Tentang',
+                nav_projects: 'Proyek',
+                nav_skills: 'Keahlian',
+                nav_contact: 'Kontak',
+                hero_status: 'Open for Software / Full-Stack / Backend Internship',
+                hero_greeting: 'Halo, saya',
+                hero_bio: 'Mahasiswa S1 Informatika semester 5 di <strong class="text-royal-900 dark:text-white font-semibold">Universitas Teknologi Digital Indonesia (UTDI)</strong> yang saat ini bertugas sebagai <strong class="text-royal-900 dark:text-white font-semibold">Student Staff Pengelolaan Web Dekan FTI</strong>. Berfokus membangun sistem web menggunakan <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-royal-900 text-royal-900 dark:text-gold-300 font-mono text-xs sm:text-sm">PHP, Laravel, MySQL/SQLite, Docker, Nginx</code> serta berpengalaman memimpin operasional turnamen skala daerah sebagai <strong class="text-royal-900 dark:text-white font-semibold">Ketua Panitia POMDA BAPOMI DIY 2026</strong>.',
+                cta_projects: 'Lihat Proyek',
+                cta_contact: 'Hubungi Saya',
+                cta_cv: 'Download CV',
+                photo_badge: 'Yogyakarta • S1 Informatika UTDI',
+                about_kicker: 'Tentang & Rekam Jejak',
+                about_title: 'Pengembangan Web Akademik, Cloud Backend, & Kepemimpinan Event',
+                about_desc_1: 'Saat ini saya dipercaya sebagai <strong>Student Staff Pengelolaan Web di Unit Kerja Dekan Fakultas Teknologi Informasi (FTI) UTDI</strong> untuk merancang dan mengelola aplikasi web fakultas, termasuk pengembangan <strong>PORTAL-UTDI</strong> berbasis PHP, Laravel, MySQL/SQLite, dan Docker.',
+                about_desc_2: 'Sebelumnya selama dua semester berturut-turut di <strong>Unit Kemahasiswaan dan Alumni UTDI (Gaming Garage)</strong>, saya bertugas sebagai <strong>Atlet E-Sport Divisi Valorant</strong> sekaligus <strong>Manajemen E-Sport</strong> serta memimpin langsung berbagai turnamen sebagai <strong>Ketua Panitia POMDA BAPOMI DIY 2026</strong> dan <strong>LEVEL UP WEEKEND</strong>.',
+                exp1_title: 'Student Staff Pengelolaan Web — Dekan FTI UTDI',
+                exp1_desc: 'Mengelola dan mengembangkan aplikasi web Fakultas Teknologi Informasi (PORTAL-UTDI) menggunakan PHP, Laravel, JavaScript, MySQL/SQLite, dan Docker.',
+                exp2_title: 'Ketua Panitia — POMDA BAPOMI DIY 2026 & LEVEL UP WEEKEND',
+                exp2_desc: 'Memimpin penyelenggaraan Tournament E-Sport POMDA BAPOMI DIY (7–8 Nov 2026) dan LEVEL UP WEEKEND UTDI (23–24 Mei 2026), serta menjadi panitia Fun Tournament internal kampus (31 Jan 2026).',
+                exp3_title: 'Student Staff Manajemen E-Sport & Atlet Valorant — UTDI',
+                exp3_desc: 'Mengelola operasional & evaluasi 4 divisi (MLBB, Valorant, Tekken, PES) di Gaming Garage UTDI serta mencapai Top 8 di ELS x HP Campus Leader & IGEX Valorant Sleman City Hall.',
+                proj_kicker: 'Portofolio & Studi Kasus',
+                proj_title: 'Proyek Web, Cloud, & Manajemen Event',
+                filter_all: 'Semua',
+                p1_desc: 'Proyek pengelolaan web Dekan FTI UTDI berbasis Laravel 13, Blade, Tailwind CSS, dan SQLite/MySQL di dalam container Docker + Nginx. Dilengkapi soft-delete & restore, penjadwalan layanan (published_at / expired_at), manajemen kategori, serta unggah laporan PDF.',
+                p2_desc: 'Aplikasi web undangan digital interaktif yang di-deploy pada WkwkOfficial.github.io dengan hitung mundur waktu nyata (simplyCountdown.js), galeri foto responsif, pemutar audio latar otomatis, dan navigasi mobile yang optimal.',
+                p3_desc: 'Endpoint CRUD serverless berbasis AWS Lambda (Python boto3), Amazon API Gateway, dan Amazon DynamoDB dengan validasi payload JSON ketat serta pengujian endpoint terverifikasi HTTP 200.',
+                p3b_desc: 'REST API serverless berbasis Node.js & Express.js di Vercel untuk unggah file gambar (multipart/form-data via multer) ke Supabase Storage bucket dan rendering galeri foto dinamis melalui public URL.',
+                p4_desc: 'Ketua Panitia Tournament E-Sport POMDA BAPOMI DIY (7–8 Nov 2026) & LEVEL UP WEEKEND UTDI, serta pengelola operasional 4 divisi E-Sport dan Atlet Valorant UTDI (Top 8 ELS x HP & IGEX Sleman City Hall).',
+                btn_case_study: 'Detail Studi Kasus',
+                skills_kicker: 'Teknologi & Kompetensi',
+                skills_title: 'Tech Stack & Keahlian',
+                cat_backend: 'Web & Backend Development',
+                cat_cloud: 'Cloud, Container & Database',
+                cat_ops: 'Leadership & Operations',
+                contact_badge: 'Kontak Langsung',
+                contact_title: 'Mari Terhubung untuk Peluang Magang & Kolaborasi',
+                contact_desc: 'Silakan hubungi saya secara langsung melalui email, Instagram, atau kunjungi profil GitHub dan LinkedIn saya di bawah ini.',
+                btn_copy: 'Salin'
+            },
+            en: {
+                nav_about: 'About',
+                nav_projects: 'Projects',
+                nav_skills: 'Skills',
+                nav_contact: 'Contact',
+                hero_status: 'Open for Software / Full-Stack / Backend Internship',
+                hero_greeting: "Hi, I'm",
+                hero_bio: '5th-semester Informatics undergraduate at <strong class="text-royal-900 dark:text-white font-semibold">Universitas Teknologi Digital Indonesia (UTDI)</strong> currently serving as <strong class="text-royal-900 dark:text-white font-semibold">Web Management Student Staff at the Faculty of Information Technology (FTI)</strong>. Focused on building web systems with <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-royal-900 text-royal-900 dark:text-gold-300 font-mono text-xs sm:text-sm">PHP, Laravel, MySQL/SQLite, Docker, Nginx</code> and experienced in leading regional tournament operations as <strong class="text-royal-900 dark:text-white font-semibold">Event Chairman of POMDA BAPOMI DIY 2026</strong>.',
+                cta_projects: 'View Projects',
+                cta_contact: 'Contact Me',
+                cta_cv: 'Download CV',
+                photo_badge: 'Yogyakarta • B.Sc. Informatics UTDI',
+                about_kicker: 'About & Track Record',
+                about_title: 'Academic Web Engineering, Cloud Backend, & Event Leadership',
+                about_desc_1: 'I currently serve as <strong>Web Management Student Staff at the Dean Office of the Faculty of Information Technology (FTI) UTDI</strong>, designing and maintaining faculty web applications including <strong>PORTAL-UTDI</strong> built with PHP, Laravel, MySQL/SQLite, and Docker.',
+                about_desc_2: 'Previously across two consecutive semesters at <strong>UTDI Student Affairs & Alumni (Gaming Garage)</strong>, I served as a <strong>Valorant Division E-Sport Athlete</strong> and <strong>E-Sport Management Staff</strong> while leading major tournaments as <strong>Event Chairman for POMDA BAPOMI DIY 2026</strong> and <strong>LEVEL UP WEEKEND</strong>.',
+                exp1_title: 'Web Management Student Staff — FTI Dean Office UTDI',
+                exp1_desc: 'Developing and managing Faculty of Information Technology web applications (PORTAL-UTDI) using PHP, Laravel, JavaScript, MySQL/SQLite, and Docker.',
+                exp2_title: 'Event Chairman — POMDA BAPOMI DIY 2026 & LEVEL UP WEEKEND',
+                exp2_desc: 'Led the regional POMDA BAPOMI DIY E-Sport Tournament (Nov 7–8, 2026) and LEVEL UP WEEKEND UTDI (May 23–24, 2026), and served on the internal campus Fun Tournament committee (Jan 31, 2026).',
+                exp3_title: 'E-Sport Management & Valorant Athlete Student Staff — UTDI',
+                exp3_desc: 'Managed training operations across 4 divisions (MLBB, Valorant, Tekken, PES) at Gaming Garage UTDI and achieved Top 8 finishes at ELS x HP Campus Leader & IGEX Valorant Sleman City Hall.',
+                proj_kicker: 'Portfolio & Case Studies',
+                proj_title: 'Web, Cloud, & Event Management Projects',
+                filter_all: 'All',
+                p1_desc: 'FTI Dean Office web portal project built on Laravel 13, Blade, Tailwind CSS, and SQLite/MySQL inside Docker + Nginx containers, featuring soft-delete & restore, automated service scheduling (published_at / expired_at), category management, and PDF report uploads.',
+                p2_desc: 'Interactive digital event invitation web application deployed at WkwkOfficial.github.io featuring a real-time countdown timer (simplyCountdown.js), responsive photo gallery, background audio player, and mobile-first navigation.',
+                p3_desc: 'Serverless CRUD endpoints powered by AWS Lambda (Python boto3), Amazon API Gateway, and Amazon DynamoDB with strict JSON payload validation and HTTP 200 verified responses.',
+                p3b_desc: 'Serverless REST API powered by Node.js & Express.js on Vercel for uploading image files (multipart/form-data via multer) to a Supabase Storage bucket and dynamically rendering photo galleries via public URLs.',
+                p4_desc: 'Event Chairman for POMDA BAPOMI DIY E-Sport Tournament (Nov 7–8, 2026) & LEVEL UP WEEKEND UTDI, managing 4 E-Sport divisions and competing as a Valorant Athlete (Top 8 at ELS x HP & IGEX Sleman City Hall).',
+                btn_case_study: 'Case Study Details',
+                skills_kicker: 'Technologies & Competencies',
+                skills_title: 'Tech Stack & Skills',
+                cat_backend: 'Web & Backend Development',
+                cat_cloud: 'Cloud, Container & Database',
+                cat_ops: 'Leadership & Operations',
+                contact_badge: 'Direct Contact',
+                contact_title: "Let's Connect for Internship Opportunities & Collaboration",
+                contact_desc: 'Feel free to reach out directly via email, Instagram, or explore my GitHub and LinkedIn profiles below.',
+                btn_copy: 'Copy'
+            }
+        };
+
+        const langToggle = document.getElementById('langToggle');
+        const langLabel = document.getElementById('langLabel');
+
+        langToggle.addEventListener('click', () => {
+            currentLang = currentLang === 'id' ? 'en' : 'id';
+            langLabel.textContent = currentLang.toUpperCase();
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+        });
+
+        // --- 4. PROJECT CATEGORY FILTER TABS ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-royal-900', 'text-white', 'dark:bg-gold-500', 'dark:text-royal-950');
+                    b.classList.add('bg-slate-100', 'dark:bg-royal-900', 'text-slate-700', 'dark:text-slate-300');
+                });
+                btn.classList.add('active', 'bg-royal-900', 'text-white', 'dark:bg-gold-500', 'dark:text-royal-950');
+                btn.classList.remove('bg-slate-100', 'dark:bg-royal-900', 'text-slate-700', 'dark:text-slate-300');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // --- 5. CASE STUDY DETAIL MODAL ---
+        const caseStudies = {
+            portal: {
+                category: 'Full-Stack Web • Student Staff Dekan FTI',
+                title: 'PORTAL-UTDI — Sistem Portal Layanan FTI UTDI',
+                problem: 'Kebutuhan Unit Kerja Dekan Fakultas Teknologi Informasi (FTI) UTDI dalam mengelola dan memusatkan layanan informasi akademik, jadwal, pengumuman, serta dokumen administrasi mahasiswa (TA, PKL, PBL, PjBL) dalam satu portal terpadu.',
+                solution: 'Mengembangkan portal full-stack menggunakan PHP 8, Laravel 13, Blade, Tailwind CSS, dan SQLite/MySQL yang dikemas dalam container Docker + Nginx. Fitur mencakup manajemen kategori layanan, jendela penayangan terjadwal (published_at & expired_at), mekanisme soft-delete & restore, serta alur unggah laporan PDF.',
+                stack: ['PHP 8', 'Laravel 13', 'Blade & Tailwind CSS', 'MySQL / SQLite', 'Docker & Nginx'],
+                repoUrl: 'https://github.com/WkwkOfficial',
+                repoLabel: 'GitHub'
+            },
+            invitation: {
+                category: 'Frontend & UI • GitHub Pages',
+                title: 'Interactive Digital Event Invitation (WkwkOfficial.github.io)',
+                problem: 'Membutuhkan halaman undangan acara digital berbasis web yang ringan, cepat diakses di perangkat seluler, namun tetap interaktif dengan informasi jadwal hitung mundur dan galeri.',
+                solution: 'Membangun aplikasi web statis responsif dengan HTML5, CSS3, dan JavaScript yang terintegrasi dengan library simplyCountdown.js, galeri foto interaktif, kontrol pemutar audio latar, serta tata letak mobile-friendly yang di-hosting langsung melalui GitHub Pages.',
+                stack: ['HTML5', 'CSS3', 'JavaScript', 'simplyCountdown.js', 'GitHub Pages'],
+                repoUrl: 'https://wkwkofficial.github.io/',
+                repoLabel: 'Buka Situs Live'
+            },
+            aws: {
+                category: 'Cloud & Backend',
+                title: 'AWS Serverless Student REST API',
+                problem: 'Kebutuhan endpoint REST API untuk pengelolaan data mahasiswa tanpa overhead administrasi server fisik maupun biaya operasional saat kondisi idle.',
+                solution: 'Merancang arsitektur serverless dengan Amazon API Gateway sebagai gateway HTTP, AWS Lambda menggunakan Python (boto3) untuk logika CRUD dan validasi payload JSON, serta Amazon DynamoDB sebagai database NoSQL terkelola dengan seluruh endpoint terverifikasi HTTP 200.',
+                stack: ['AWS Lambda', 'Python boto3', 'Amazon API Gateway', 'Amazon DynamoDB', 'REST JSON'],
+                repoUrl: 'https://github.com/WkwkOfficial',
+                repoLabel: 'GitHub'
+            },
+            storage: {
+                category: 'Cloud & Backend • Live Vercel',
+                title: 'Cloud Object Storage & Serverless Gallery API',
+                problem: 'Kebutuhan penyimpanan aset gambar galeri undangan secara terpusat di cloud serta pemisahan layanan frontend dan backend tanpa mengelola server fisik.',
+                solution: 'Membangun REST API serverless menggunakan Node.js, Express.js, CORS, dan multer yang di-deploy di Vercel (weddingcloud-eight.vercel.app) untuk mengunggah gambar (POST /api/galleries, terverifikasi HTTP 201 Created) ke Supabase Storage bucket serta mengambil daftar public URL secara dinamis (GET /api/galleries) pada frontend (weddingfe-vert.vercel.app).',
+                stack: ['Node.js & Express.js', 'Supabase Storage', 'PostgreSQL', 'Vercel Serverless', 'REST API (multer)'],
+                repoUrl: 'https://weddingfe-vert.vercel.app',
+                repoLabel: 'Buka Situs Live'
+            },
+            pomda: {
+                category: 'Leadership & Event Operations',
+                title: 'POMDA BAPOMI DIY 2026 & Gaming Garage UTDI',
+                problem: 'Penyelenggaraan turnamen E-Sport tingkat daerah (POMDA BAPOMI DIY) maupun tingkat kampus (LEVEL UP WEEKEND & Fun Tournament) serta pembinaan 4 divisi E-Sport membutuhkan tata kelola jadwal, validasi atlet, dan koordinasi teknis yang presisi.',
+                solution: 'Memimpin kepanitiaan sebagai Ketua Panitia pada POMDA BAPOMI DIY 2026 (7–8 November 2026) dan LEVEL UP WEEKEND UTDI (23–24 Mei 2026), menjadi panitia Fun Tournament internal kampus (31 Januari 2026), serta menyelesaikan tugas sebagai Student Staff Manajemen E-Sport & Atlet Valorant UTDI (Top 8 ELS x HP & IGEX Valorant Sleman City Hall).',
+                stack: ['Ketua Panitia POMDA DIY 2026', 'Ketua Panitia LEVEL UP WEEKEND', 'Manajemen E-Sport', 'Atlet Valorant UTDI'],
+                repoUrl: 'img/pomda1.jpeg',
+                repoLabel: 'Lihat Dokumentasi'
+            }
+        };
+
+        const projectModal = document.getElementById('projectModal');
+        function openProjectModal(key) {
+            const data = caseStudies[key];
+            if (!data) return;
+            document.getElementById('modalCategory').textContent = data.category;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalProblem').textContent = data.problem;
+            document.getElementById('modalSolution').textContent = data.solution;
+            document.getElementById('modalRepoLink').href = data.repoUrl;
+            document.getElementById('modalRepoLabel').textContent = data.repoLabel;
+            const stackContainer = document.getElementById('modalStack');
+            stackContainer.innerHTML = data.stack.map(item =>
+                `<span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-slate-100 dark:bg-royal-950 text-royal-900 dark:text-gold-300 border border-slate-200 dark:border-royal-800">${item}</span>`
+            ).join('');
+            projectModal.classList.remove('hidden');
+        }
+        function closeProjectModal() {
+            projectModal.classList.add('hidden');
+        }
+        projectModal.addEventListener('click', (e) => {
+            if (e.target === projectModal) closeProjectModal();
+        });
+
+        // --- 6. ONE-CLICK COPY EMAIL ---
+            const copyEmailBtn = document.getElementById('copyEmailBtn');
+            const emailText = document.getElementById('emailText');
+
+            copyEmailBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const tempInput = document.createElement('input');
+                tempInput.value = emailText.textContent.trim();
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(currentLang === 'id' ? 'Alamat email berhasil disalin!' : 'Email address copied!');
+            });
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- 7. HERO PARALLAX (KODE AWAL) & REPEATING SCROLL REVEAL (TENTANG - BAWAH) ---
+        const glowBlue = document.getElementById('glowBlue');
+        const glowGold = document.getElementById('glowGold');
+        const heroText = document.getElementById('heroText');
+        const photoFrameBlue = document.getElementById('photoFrameBlue');
+        const photoFrameGold = document.getElementById('photoFrameGold');
+
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                window.requestAnimationFrame(() => {
+                    const scrollY = window.scrollY;
+
+                    if (glowBlue) glowBlue.style.transform = `translate3d(${scrollY * -0.08}px, ${scrollY * 0.25}px, 0)`;
+                    if (glowGold) glowGold.style.transform = `translate3d(${scrollY * 0.1}px, ${scrollY * -0.22}px, 0)`;
+
+                    if (window.innerWidth >= 768 && scrollY < 850) {
+                        if (heroText) {
+                            heroText.style.transform = `translate3d(0, ${scrollY * 0.14}px, 0)`;
+                            heroText.style.opacity = Math.max(1 - scrollY / 750, 0.2);
+                        }
+                        if (photoFrameBlue) {
+                            photoFrameBlue.style.transform = `translate3d(${12 + scrollY * 0.06}px, ${12 + scrollY * 0.18}px, 0)`;
+                        }
+                        if (photoFrameGold) {
+                            photoFrameGold.style.transform = `translate3d(${-8 - scrollY * 0.06}px, ${-8 - scrollY * 0.14}px, 0)`;
+                        }
+                    } else {
+                        if (heroText) {
+                            heroText.style.transform = 'none';
+                            heroText.style.opacity = '1';
+                        }
+                        if (photoFrameBlue) photoFrameBlue.style.transform = '';
+                        if (photoFrameGold) photoFrameGold.style.transform = '';
+                    }
+
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+
+        // Custom Ultra-Smooth Scroll (Ease-In-Out Cubic)
+        function smoothScrollTo(targetY, duration = 850) {
+            const startY = window.scrollY;
+            const diff = targetY - startY;
+            let startTime = null;
+
+            function easeInOutCubic(t) {
+                return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+            }
+
+            function step(timestamp) {
+                if (!startTime) startTime = timestamp;
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                window.scrollTo(0, startY + diff * easeInOutCubic(progress));
+                if (elapsed < duration) {
+                    window.requestAnimationFrame(step);
+                }
+            }
+            window.requestAnimationFrame(step);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') {
+                    e.preventDefault();
+                    smoothScrollTo(0, 800);
+                    return;
+                }
+                const targetEl = document.querySelector(targetId);
+                if (targetEl) {
+                    e.preventDefault();
+                    const navbarHeight = 64;
+                    const targetPosition = targetEl.getBoundingClientRect().top + window.scrollY - navbarHeight;
+                    smoothScrollTo(targetPosition, 850);
+                }
+            });
+        });
+
+        // Repeatable Scroll Reveal untuk bagian Tentang sampai Kontak bawah (aktif berulang kali)
+        const revealTargets = document.querySelectorAll('.reveal-item').length
+            ? document.querySelectorAll('.reveal-item')
+            : document.querySelectorAll('main > section:not(:first-child)');
+
+        revealTargets.forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out');
+        });
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                } else {
+                    entry.target.classList.remove('opacity-100', 'translate-y-0');
+                    entry.target.classList.add('opacity-0', 'translate-y-8');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealTargets.forEach(el => revealObserver.observe(el));
+        // --- 8. FLOATING LEFT SOCIAL DOCK VISIBILITY (#about s/d #skills) ---
+        const floatingSocialDock = document.getElementById('floatingSocialDock');
+        const aboutSection = document.getElementById('about');
+        const contactSection = document.getElementById('contact');
+
+        function toggleFloatingDock() {
+            if (!floatingSocialDock || !aboutSection || !contactSection) return;
+            const aboutTop = aboutSection.getBoundingClientRect().top;
+            const contactTop = contactSection.getBoundingClientRect().top;
+            const triggerPoint = window.innerHeight * 0.65;
+
+            if (aboutTop <= triggerPoint && contactTop > triggerPoint) {
+                floatingSocialDock.classList.remove('opacity-0', '-translate-x-4', 'pointer-events-none');
+                floatingSocialDock.classList.add('opacity-100', 'translate-x-0');
+            } else {
+                floatingSocialDock.classList.add('opacity-0', '-translate-x-4', 'pointer-events-none');
+                floatingSocialDock.classList.remove('opacity-100', 'translate-x-0');
+            }
+        }
+
+        window.addEventListener('scroll', toggleFloatingDock, { passive: true });
+        window.addEventListener('resize', toggleFloatingDock, { passive: true });
+        toggleFloatingDock();
+    </script>
+</body>
+</html>
